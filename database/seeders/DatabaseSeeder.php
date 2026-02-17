@@ -15,16 +15,23 @@ class DatabaseSeeder extends Seeder
 
         // Seed in correct order (respecting foreign key constraints)
         $this->call([
-            AdminUserSeeder::class,          // Create admin user first
+            AdminUserSeeder::class,          // Admin user first
             ConferenceSeeder::class,         // Church hierarchy
-            // We'll add more seeders here as we create them
+            DemoUserSeeder::class,           // 14 demo members across societies
+            BusinessSeeder::class,           // 10 businesses across Mutare & Bulawayo
+            EventSeeder::class,              // 8 events with registrations
+            DevotionalSeeder::class,         // 7 daily devotionals
+            CommunitySeeder::class,          // Discussions, prayer requests, testimonies, notifications
         ]);
 
         $this->command->info('✅ Database seeding completed successfully!');
         $this->command->newLine();
-        $this->command->info('📧 Admin Login:');
-        $this->command->info('   Email: admin@umcconnect.com');
-        $this->command->info('   Password: password');
+        $this->command->info('📧 Login Credentials (all passwords: password):');
+        $this->command->info('   Admin:  admin@umcconnect.com');
+        $this->command->info('   User:   tendai.moyo@umcconnect.com');
+        $this->command->info('   User:   rudo.chikwanha@umcconnect.com');
+        $this->command->info('   User:   nyasha.gumbo@umcconnect.com');
+        $this->command->info('   ... and 11 more demo users');
         $this->command->newLine();
         $this->command->info('🔗 Access Points:');
         $this->command->info('   Frontend: ' . config('app.url'));

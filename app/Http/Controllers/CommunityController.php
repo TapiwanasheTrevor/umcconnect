@@ -20,7 +20,7 @@ class CommunityController extends Controller
 
         // Get recent prayer requests
         $prayerRequests = PrayerRequest::with(['user', 'supports'])
-            ->where('is_approved', true)
+            ->where('status', 'active')
             ->latest()
             ->take(10)
             ->get()

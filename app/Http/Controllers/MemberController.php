@@ -15,7 +15,7 @@ class MemberController extends Controller
     {
         $members = User::with(['society', 'businesses'])
             ->where('is_active', true)
-            ->where('id', '!=', auth()->id()) // Exclude current user
+            ->when(auth()->check(), fn ($query) => $query->where('id', '!=', auth()->id()))
             ->when($request->search, function ($query) use ($request) {
                 $query->where(function ($q) use ($request) {
                     $q->where('first_name', 'like', "%{$request->search}%")
@@ -27,14 +27,7 @@ class MemberController extends Controller
             ->orderBy('first_name')
             ->get()
             ->map(function ($user) {
-                // Parse skills from JSON or comma-separated string
-                $skills = [];
-                if ($user->skills) {
-                    $skills = is_string($user->skills) && str_starts_with($user->skills, '[')
-                        ? json_decode($user->skills, true)
-                        : explode(',', $user->skills);
-                    $skills = array_map('trim', $skills);
-                }
+                $skills = is_array($user->skills) ? $user->skills : [];
 
                 return [
                     'id' => $user->id,
@@ -65,14 +58,7 @@ class MemberController extends Controller
             },
         ]);
 
-        // Parse skills
-        $skills = [];
-        if ($user->skills) {
-            $skills = is_string($user->skills) && str_starts_with($user->skills, '[')
-                ? json_decode($user->skills, true)
-                : explode(',', $user->skills);
-            $skills = array_map('trim', $skills);
-        }
+        $skills = is_array($user->skills) ? $user->skills : [];
 
         return Inertia::render('members/show', [
             'member' => [

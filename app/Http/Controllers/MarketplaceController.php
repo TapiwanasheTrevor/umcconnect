@@ -45,6 +45,7 @@ class MarketplaceController extends Controller
                     'verified' => $business->is_verified,
                     'testimony_score' => $testimonyScore,
                     'testimonies_count' => $business->testimonies()->where('is_approved', true)->count(),
+                    'logo' => $business->logo,
                 ];
             });
 
@@ -95,7 +96,7 @@ class MarketplaceController extends Controller
                 'location' => $business->user->society->name ?? 'Unknown',
                 'verified' => $business->is_verified,
                 'featured' => $business->is_featured,
-                'logo_url' => $business->logo_url,
+                'logo_url' => $business->logo,
                 'images' => $business->images ? json_decode($business->images, true) : [],
                 'business_hours' => $business->business_hours ? json_decode($business->business_hours, true) : null,
                 'payment_methods' => $business->payment_methods ? json_decode($business->payment_methods, true) : [],

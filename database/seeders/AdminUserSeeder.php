@@ -25,6 +25,7 @@ class AdminUserSeeder extends Seeder
                 'is_admin' => true,
                 'is_active' => true,
                 'email_verified_at' => now(),
+                'profile_image' => 'https://ui-avatars.com/api/?name=Admin+User&background=DC2626&color=fff&size=200',
             ]);
 
             $this->command->info('Admin user created successfully!');

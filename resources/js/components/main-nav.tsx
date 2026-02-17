@@ -53,7 +53,7 @@ export function MainNav({ user }: MainNavProps) {
                             href="/members"
                             className="text-sm font-medium hover:text-primary transition-colors"
                         >
-                            Members
+                            Directory
                         </Link>
                         <Link
                             href="/events"
@@ -72,12 +72,6 @@ export function MainNav({ user }: MainNavProps) {
                             className="text-sm font-medium hover:text-primary transition-colors"
                         >
                             Discussions
-                        </Link>
-                        <Link
-                            href="/church-directory"
-                            className="text-sm font-medium hover:text-primary transition-colors"
-                        >
-                            Directory
                         </Link>
                         {user && (
                             <Link
@@ -165,7 +159,7 @@ export function MainNav({ user }: MainNavProps) {
                             className="block text-sm font-medium hover:text-primary transition-colors"
                             onClick={() => setMobileMenuOpen(false)}
                         >
-                            Members
+                            Directory
                         </Link>
                         <Link
                             href="/events"
@@ -187,13 +181,6 @@ export function MainNav({ user }: MainNavProps) {
                             onClick={() => setMobileMenuOpen(false)}
                         >
                             Discussions
-                        </Link>
-                        <Link
-                            href="/church-directory"
-                            className="block text-sm font-medium hover:text-primary transition-colors"
-                            onClick={() => setMobileMenuOpen(false)}
-                        >
-                            Directory
                         </Link>
                         {user && (
                             <Link

@@ -17,6 +17,7 @@ interface Event {
     requires_registration: boolean;
     max_attendees?: number;
     registrations_count: number;
+    banner_image?: string;
 }
 
 interface EventsProps {
@@ -47,7 +48,16 @@ export default function Events({ auth, events }: EventsProps) {
                     {/* Events Grid */}
                     <div className="grid md:grid-cols-2 gap-6">
                         {events.map((event) => (
-                            <Card key={event.id} className="hover:shadow-lg transition-shadow">
+                            <Card key={event.id} className="hover:shadow-lg transition-shadow overflow-hidden">
+                                {event.banner_image && (
+                                    <div className="h-40 overflow-hidden">
+                                        <img
+                                            src={event.banner_image}
+                                            alt={event.title}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </div>
+                                )}
                                 <CardHeader>
                                     <div className="flex items-start justify-between mb-2">
                                         <CardTitle className="text-xl">{event.title}</CardTitle>

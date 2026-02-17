@@ -14,7 +14,7 @@ class EventController extends Controller
      */
     public function index(Request $request)
     {
-        $events = Event::with(['user', 'registrations'])
+        $events = Event::with(['organizer', 'registrations'])
             ->when($request->category, function ($query) use ($request) {
                 $query->where('category', $request->category);
             })
@@ -34,6 +34,7 @@ class EventController extends Controller
                     'requires_registration' => $event->requires_registration,
                     'max_attendees' => $event->max_attendees,
                     'registrations_count' => $event->registrations()->count(),
+                    'banner_image' => $event->banner_image,
                 ];
             });
 
@@ -47,7 +48,7 @@ class EventController extends Controller
      */
     public function show(Event $event)
     {
-        $event->load(['user.society', 'registrations.user']);
+        $event->load(['organizer.society', 'registrations.user']);
 
         $isRegistered = auth()->check() && EventRegistration::where('event_id', $event->id)
             ->where('user_id', auth()->id())
@@ -69,11 +70,11 @@ class EventController extends Controller
                 'registration_deadline' => $event->registration_deadline,
                 'max_attendees' => $event->max_attendees,
                 'registration_fee' => $event->registration_fee,
-                'image_url' => $event->image_url,
+                'image_url' => $event->banner_image,
                 'organizer' => [
-                    'id' => $event->user->id,
-                    'name' => $event->user->first_name . ' ' . $event->user->last_name,
-                    'society' => $event->user->society->name ?? 'Unknown',
+                    'id' => $event->organizer->id,
+                    'name' => $event->organizer->first_name . ' ' . $event->organizer->last_name,
+                    'society' => $event->organizer->society->name ?? 'Unknown',
                 ],
                 'registrations_count' => $event->registrations()->count(),
                 'is_registered' => $isRegistered,

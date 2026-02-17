@@ -17,6 +17,7 @@ interface Business {
     verified: boolean;
     testimony_score: number;
     testimonies_count: number;
+    logo?: string;
 }
 
 interface MarketplaceProps {
@@ -118,7 +119,16 @@ export default function Marketplace({ auth, businesses, categories, locations }:
                     {/* Business Grid */}
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {filteredBusinesses.map((business) => (
-                            <Card key={business.id} className="hover:shadow-lg transition-shadow">
+                            <Card key={business.id} className="hover:shadow-lg transition-shadow overflow-hidden">
+                                {business.logo && (
+                                    <div className="h-40 overflow-hidden">
+                                        <img
+                                            src={business.logo}
+                                            alt={business.name}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </div>
+                                )}
                                 <CardHeader>
                                     <div className="flex items-start justify-between mb-2">
                                         <CardTitle className="text-xl">{business.name}</CardTitle>
