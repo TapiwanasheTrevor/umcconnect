@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp:*)",
+      "Bash(php artisan:*)",
+      "Bash(composer require:*)",
+      "Bash(firebase:*)",
+      "Bash(pkill:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(curl:*)",
+      "Bash(psql:*)",
+      "Bash(PGPASSWORD=\"123Bubblegums\" psql:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

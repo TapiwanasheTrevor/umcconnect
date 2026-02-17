@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isValidImageSize() {
+      return request.resource.size < 5 * 1024 * 1024; // 5MB
+    }
+
+    function isValidImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    // Profile images
+    match /profiles/{userId}/{fileName} {
+      allow read: if true; // Public read
+      allow write: if isAuthenticated()
+                   && isOwner(userId)
+                   && isValidImage()
+                   && isValidImageSize();
+      allow delete: if isAuthenticated() && isOwner(userId);
+    }
+
+    // Business logos
+    match /businesses/{businessId}/logo/{fileName} {
+      allow read: if true; // Public read
+      allow write: if isAuthenticated()
+                   && isValidImage()
+                   && isValidImageSize();
+      allow delete: if isAuthenticated();
+    }
+
+    // Business images
+    match /businesses/{businessId}/images/{fileName} {
+      allow read: if true; // Public read
+      allow write: if isAuthenticated()
+                   && isValidImage()
+                   && isValidImageSize();
+      allow delete: if isAuthenticated();
+    }
+
+    // Event images
+    match /events/{eventId}/{fileName} {
+      allow read: if true; // Public read
+      allow write: if isAuthenticated()
+                   && isValidImage()
+                   && isValidImageSize();
+      allow delete: if isAuthenticated();
+    }
+
+    // Message attachments
+    match /messages/{conversationId}/{fileName} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated()
+                   && isValidImageSize();
+      allow delete: if isAuthenticated();
+    }
+
+    // Default: Deny all
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
